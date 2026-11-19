@@ -163,6 +163,7 @@ button {
 a:focus-visible,
 button:focus-visible,
 select:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--gold-hi);
   outline-offset: 3px;
@@ -324,6 +325,7 @@ pre code {
    0. Sticky Scroll-Progress Header & Bidirectional .dev <-> .com Bridge
    ========================================================================== */
 .site-header {
+  --header-h: 74px;
   --scroll-progress: 0;
   position: sticky;
   top: 0;
@@ -352,7 +354,7 @@ pre code {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 74px;
+  min-height: var(--header-h);
 }
 
 .brand {
@@ -2507,7 +2509,7 @@ tr:last-child td {
   }
   .main-nav.is-open {
     position: fixed;
-    top: 76px;
+    top: var(--header-h, 74px);
     left: 0;
     right: 0;
     bottom: 0;
@@ -2624,8 +2626,8 @@ tr:last-child td {
 }
 
 @media (max-width: 767px) {
-  .header-inner {
-    min-height: 64px;
+  .site-header {
+    --header-h: 64px;
   }
   .hero {
     padding-block: 16px 40px;
@@ -2676,8 +2678,8 @@ tr:last-child td {
 }
 
 @media (min-width: 560px) and (max-height: 520px) {
-  .header-inner {
-    min-height: 52px;
+  .site-header {
+    --header-h: 52px;
   }
   .brand-seal {
     width: 34px;
@@ -3623,7 +3625,273 @@ summary::-webkit-details-marker {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tl-row {
+  .tl-row,
+  details.faq-item,
+  summary.faq-q,
+  summary.faq-q::after {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   9. Collapsible FAQ Sections (.faq-band / monographs)
+   ========================================================================== */
+.subpage-shell .faq-band {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-band .chapter-head {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.faq-band > h2 {
+  margin-top: 0;
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+details.faq-item {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(244, 200, 122, 0.04), transparent 60%),
+    linear-gradient(165deg, #0d0d12 0%, #07070a 100%);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+details.faq-item:hover,
+details.faq-item[open] {
+  border-color: var(--hair-strong);
+}
+
+details.faq-item[open] {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(244, 200, 122, 0.08), transparent 60%),
+    linear-gradient(165deg, #111116 0%, #08080c 100%);
+}
+
+summary.faq-q {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  font: 600 clamp(0.95rem, 0.9rem + 0.2vw, 1.04rem) / 1.45 var(--body);
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--ivory);
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+summary.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+summary.faq-q:hover,
+details.faq-item[open] > summary.faq-q {
+  color: var(--gold-hi);
+}
+
+summary.faq-q:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+
+summary.faq-q::after {
+  content: "+";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  background: rgba(244, 200, 122, 0.06);
+  color: var(--gold);
+  font: 500 0.95rem/1 var(--mono);
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+summary.faq-q:hover::after,
+details.faq-item[open] > summary.faq-q::after {
+  border-color: var(--gold);
+  background: rgba(244, 200, 122, 0.14);
+  color: var(--gold-hi);
+}
+
+details.faq-item[open] > summary.faq-q::after {
+  content: "−";
+}
+
+.faq-a {
+  padding: 0 18px 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+
+.faq-a > :first-child {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-a p + p,
+.faq-a ul {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  summary.faq-q {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+  .faq-a {
+    padding: 0 14px 14px;
+  }
+}
+
+/* ==========================================================================
+   10. Forced Colors & High Contrast Support
+   ========================================================================== */
+@media (forced-colors: active) {
+  .site-header,
+  .main-nav.is-open,
+  .image-dialog,
+  .marquina-card,
+  .bezel,
+  .telemetry-strip,
+  .ledger-monuments,
+  .build-details,
+  details.faq-item {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .status-pill,
+  p code,
+  li code,
+  td code,
+  summary.faq-q::after {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+
+  h1,
+  h2,
+  h1 em,
+  h2 em,
+  .gold-3d,
+  h3,
+  .vitrine-head h3,
+  .trench-headline {
+    color: CanvasText;
+    text-shadow: none;
+  }
+
+  .button,
+  .com-bridge-btn,
+  .nav-toggle,
+  .lab-switch-btn,
+  .cockpit-tab,
+  .trench-tab,
+  .gallery-tab,
+  .ledger-filter {
+    background: ButtonFace;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .button.primary {
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid ButtonText;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+
+  .button:disabled {
+    background: ButtonFace;
+    color: GrayText;
+    border-color: GrayText;
+    forced-color-adjust: none;
+  }
+
+  .cockpit-tab.is-active,
+  .cockpit-tab[aria-selected="true"],
+  .lab-switch-btn[aria-selected="true"],
+  .trench-tab[aria-selected="true"],
+  .gallery-tab[aria-selected="true"],
+  .ledger-filter[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid Highlight;
+    outline: 2px solid ButtonText;
+    outline-offset: -4px;
+    forced-color-adjust: none;
+  }
+
+  .cockpit-tab[aria-selected="true"] *,
+  .lab-switch-btn[aria-selected="true"] *,
+  .trench-tab[aria-selected="true"] *,
+  .gallery-tab[aria-selected="true"] *,
+  .ledger-filter[aria-pressed="true"] * {
+    color: inherit;
+  }
+
+  .nav-list a[aria-current="page"],
+  .nav-list a.is-active {
+    color: CanvasText;
+    font-weight: 700;
+  }
+
+  .nav-list a[aria-current="page"]::after,
+  .nav-list a.is-active::after {
+    background: Highlight;
+    height: 3px;
+    forced-color-adjust: none;
+  }
+
+  details.faq-item[open],
+  .stage-rail li[aria-current="step"],
+  .build-card:target {
+    border: 2px solid Highlight;
+  }
+
+  .contact-hazard-tape {
+    background: Highlight;
+    border-bottom: 2px solid CanvasText;
+    forced-color-adjust: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  summary.faq-q:focus-visible,
+  .nav-toggle:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
   }
 }
