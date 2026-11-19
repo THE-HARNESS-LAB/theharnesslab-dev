@@ -9,6 +9,7 @@ import {
   callerState,
   mountLab,
   bootExecutionLab,
+  mountSiteUI,
   KARPATHY_SCENARIOS,
   KARPATHY_STAGES,
   createKarpathyRun,
@@ -348,4 +349,222 @@ test('fast flick coasts smoothly for 6-9 seconds on bearings and settles upright
   assert.equal(flip.active, false);
   assert.equal(flip.face, 'com');
   assert.equal(quatToMatrix3d(flip.q), quatToMatrix3d(QUAT_COM));
+});
+
+test('mountSiteUI enforces reduced-motion medallion snap, pointercancel/multi-touch safety, drawer inert, and nav cleanup', () => {
+  function makeClassList(initial = []) {
+    const set = new Set(initial);
+    return {
+      add: (...cls) => cls.forEach((c) => set.add(c)),
+      remove: (...cls) => cls.forEach((c) => set.delete(c)),
+      contains: (c) => set.has(c),
+      toggle: (c, force) => {
+        if (force === undefined) {
+          if (set.has(c)) { set.delete(c); return false; }
+          set.add(c); return true;
+        }
+        if (force) set.add(c); else set.delete(c);
+        return Boolean(force);
+      },
+    };
+  }
+  function makeEl(id = '', classes = []) {
+    const listeners = new Map();
+    const attrs = new Map();
+    const captures = new Set();
+    let focused = false;
+    return {
+      id,
+      inert: false,
+      dataset: {},
+      classList: makeClassList(classes),
+      style: {
+        overflow: '',
+        transform: '',
+        setProperty(k, v) { this[k] = v; },
+      },
+      setAttribute: (k, v) => attrs.set(k, String(v)),
+      getAttribute: (k) => attrs.get(k) ?? null,
+      addEventListener: (type, fn) => {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      dispatch: (type, evt = {}) => {
+        for (const fn of listeners.get(type) || []) fn({ type, preventDefault() {}, ...evt });
+      },
+      focus: () => { focused = true; },
+      wasFocused: () => focused,
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 320, height: 320 }),
+      setPointerCapture: (pid) => captures.add(pid),
+      hasPointerCapture: (pid) => captures.has(pid),
+      releasePointerCapture: (pid) => captures.delete(pid),
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+  }
+
+  function buildHarness({ reduced = false } = {}) {
+    let nowMs = 100;
+    const rafQueue = new Map();
+    let nextRafId = 1;
+    let totalRafRequests = 0;
+    const winListeners = new Map();
+    let ioCallback = null;
+
+    const htmlEl = makeEl('html');
+    const bodyEl = makeEl('body');
+    const skipEl = makeEl('skip', ['skip']);
+    const headerEl = makeEl('header', ['site-header']);
+    const navToggle = makeEl('navToggle');
+    const mainNav = makeEl('main-nav');
+    const navLink = makeEl('navLink');
+    navLink.setAttribute('href', '#perihelion-loop');
+    mainNav.querySelectorAll = (sel) => (sel === 'a' ? [navLink] : []);
+
+    const mainEl = makeEl('main');
+    const footerEl = makeEl('footer');
+    const sectionEl = makeEl('perihelion-loop');
+
+    const medallion = makeEl('medallion');
+    medallion.dataset.face = 'dev';
+    const stage = makeEl('stage');
+    const rotor = makeEl('rotor');
+    medallion.querySelector = (sel) => ({
+      '[data-medallion-stage]': stage,
+      '[data-medallion-rotor]': rotor,
+      '.medallion-rotor': rotor,
+    }[sel] || null);
+
+    const mediaListeners = [];
+    const mql = {
+      matches: reduced,
+      addEventListener: (_t, fn) => mediaListeners.push(fn),
+    };
+
+    const win = {
+      scrollY: 0,
+      innerHeight: 900,
+      innerWidth: 390,
+      performance: { now: () => nowMs },
+      matchMedia: () => mql,
+      requestAnimationFrame: (fn) => {
+        totalRafRequests += 1;
+        const id = nextRafId++;
+        rafQueue.set(id, fn);
+        return id;
+      },
+      cancelAnimationFrame: (id) => rafQueue.delete(id),
+      addEventListener: (type, fn) => {
+        if (!winListeners.has(type)) winListeners.set(type, []);
+        winListeners.get(type).push(fn);
+      },
+      IntersectionObserver: class {
+        constructor(cb) { ioCallback = cb; }
+        observe() {}
+      },
+    };
+
+    const doc = {
+      defaultView: win,
+      documentElement: { ...htmlEl, scrollHeight: 4000, classList: htmlEl.classList },
+      body: bodyEl,
+      getElementById: (id) => (id === 'perihelion-loop' ? sectionEl : null),
+      querySelector: (sel) => ({
+        '.site-header': headerEl,
+        '[data-nav-toggle]': navToggle,
+        '#main-nav': mainNav,
+        'main': mainEl,
+        'footer': footerEl,
+        '.skip': skipEl,
+        '[data-medallion]': medallion,
+      }[sel] || null),
+      querySelectorAll: (sel) => {
+        if (sel === '.nav-list a[href^="#"], .contents nav a[href^="#"]') return [navLink];
+        if (sel === '.nav-list a[href^="#"]') return [navLink];
+        return [];
+      },
+    };
+
+    mountSiteUI(doc);
+    return {
+      win, doc, mql, mediaListeners, winListeners, navToggle, mainNav, navLink,
+      mainEl, footerEl, skipEl, bodyEl, sectionEl, medallion, stage, rotor,
+      setNow: (v) => { nowMs = v; },
+      advanceNow: (dt) => { nowMs += dt; },
+      getRafCount: () => totalRafRequests,
+      pendingRafs: () => rafQueue.size,
+      flushRafFrame: (ts) => {
+        const entries = [...rafQueue.entries()];
+        rafQueue.clear();
+        for (const [, fn] of entries) fn(ts);
+      },
+      triggerIO: (entries) => ioCallback?.(entries),
+      dispatchWin: (type, evt = {}) => {
+        for (const fn of winListeners.get(type) || []) fn({ preventDefault() {}, ...evt });
+      },
+    };
+  }
+
+  // 1. Reduced-motion snaps directly to QUAT_COM/QUAT_DEV without rAF spin
+  const rm = buildHarness({ reduced: true });
+  assert.equal(rm.doc.documentElement.classList.contains('motion-paused'), true);
+  rm.stage.dispatch('keydown', { key: 'Enter' });
+  assert.equal(rm.medallion.dataset.face, 'com');
+  assert.equal(rm.medallion.dataset.spinning, 'false');
+  assert.equal(rm.rotor.style.transform, quatToMatrix3d(QUAT_COM));
+  assert.equal(rm.getRafCount(), 0);
+  rm.stage.dispatch('keydown', { key: 'ArrowRight' });
+  assert.equal(rm.medallion.dataset.spinning, 'false');
+  assert.equal(rm.getRafCount(), 0);
+
+  // 2. pointercancel zeroes ballistic velocity & multi-touch ignores 2nd finger
+  const live = buildHarness({ reduced: false });
+  live.stage.dispatch('pointerdown', { pointerId: 1, pointerType: 'touch', clientX: 50, clientY: 160 });
+  live.stage.dispatch('pointerdown', { pointerId: 2, pointerType: 'touch', clientX: 200, clientY: 160 });
+  live.advanceNow(15);
+  live.stage.dispatch('pointermove', { pointerId: 2, pointerType: 'touch', clientX: 250, clientY: 160 });
+  assert.equal(live.rotor.style.transform, quatToMatrix3d(QUAT_DEV), '2nd touch finger must be ignored');
+
+  live.advanceNow(15);
+  live.stage.dispatch('pointermove', { pointerId: 1, pointerType: 'touch', clientX: 160, clientY: 120 });
+  live.advanceNow(15);
+  live.stage.dispatch('pointermove', { pointerId: 1, pointerType: 'touch', clientX: 260, clientY: 80 });
+  live.advanceNow(5);
+  live.stage.dispatch('pointercancel', { pointerId: 1, pointerType: 'touch', clientX: 260, clientY: 80 });
+  let frames = 0;
+  while (live.pendingRafs() > 0 && frames < 120) {
+    live.advanceNow(16.7);
+    live.flushRafFrame(100 + frames * 16.7);
+    frames += 1;
+  }
+  assert.equal(live.medallion.dataset.spinning, 'false', `pointercancel must settle quickly without ballistic spin (took ${frames} frames)`);
+  assert.ok(frames <= 60, `pointercancel settled in ${frames} frames`);
+
+  // 3. Mobile drawer locks body scroll and inerts <main>/<footer>, restoring on Escape & resize
+  live.navToggle.dispatch('click');
+  assert.equal(live.mainNav.classList.contains('is-open'), true);
+  assert.equal(live.bodyEl.style.overflow, 'hidden');
+  assert.equal(live.mainEl.inert, true);
+  assert.equal(live.footerEl.inert, true);
+  assert.equal(live.skipEl.inert, true);
+  live.dispatchWin('keydown', { key: 'Escape' });
+  assert.equal(live.mainNav.classList.contains('is-open'), false);
+  assert.equal(live.bodyEl.style.overflow, '');
+  assert.equal(live.mainEl.inert, false);
+  assert.equal(live.footerEl.inert, false);
+  assert.equal(live.navToggle.wasFocused(), true);
+
+  live.navToggle.dispatch('click');
+  assert.equal(live.mainEl.inert, true);
+  live.win.innerWidth = 1280;
+  live.dispatchWin('resize');
+  assert.equal(live.mainNav.classList.contains('is-open'), false);
+  assert.equal(live.mainEl.inert, false);
+  assert.equal(live.bodyEl.style.overflow, '');
+
+  // 4. Nav active state clears when scrolled back above sections
+  live.triggerIO([{ target: live.sectionEl, isIntersecting: true }]);
+  assert.equal(live.navLink.classList.contains('is-active'), true);
+  live.triggerIO([{ target: live.sectionEl, isIntersecting: false }]);
+  assert.equal(live.navLink.classList.contains('is-active'), false);
 });

@@ -851,16 +851,35 @@ export function mountSiteUI(doc = document) {
   win.addEventListener('resize', updateScroll, { passive: true });
 
   if (navToggle && mainNav) {
-    const closeMenu = () => {
-      mainNav.classList.remove('is-open');
-      header?.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
+    const backdropEls = [
+      doc.querySelector('main'),
+      doc.querySelector('footer'),
+      doc.querySelector('.skip'),
+    ].filter(Boolean);
+    let savedOverflow = null;
+    const setMenuOpen = (open) => {
+      const currentlyOpen = mainNav.classList.contains('is-open');
+      if (open === currentlyOpen) return;
+      mainNav.classList.toggle('is-open', open);
+      header?.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        savedOverflow = doc.body?.style?.overflow ?? '';
+        if (doc.body?.style) doc.body.style.overflow = 'hidden';
+        backdropEls.forEach((el) => {
+          el.inert = true;
+        });
+      } else {
+        if (doc.body?.style) doc.body.style.overflow = savedOverflow ?? '';
+        savedOverflow = null;
+        backdropEls.forEach((el) => {
+          el.inert = false;
+        });
+      }
     };
+    const closeMenu = () => setMenuOpen(false);
     navToggle.addEventListener('click', () => {
-      const next = !mainNav.classList.contains('is-open');
-      mainNav.classList.toggle('is-open', next);
-      header?.classList.toggle('is-open', next);
-      navToggle.setAttribute('aria-expanded', String(next));
+      setMenuOpen(!mainNav.classList.contains('is-open'));
     });
     mainNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMenu);
@@ -871,29 +890,55 @@ export function mountSiteUI(doc = document) {
         navToggle.focus();
       }
     });
+    win.addEventListener('resize', () => {
+      if (mainNav.classList.contains('is-open') && win.innerWidth > 1180) {
+        closeMenu();
+      }
+    }, { passive: true });
   }
 
   // Active section observer for primary nav + field-notes TOC
   if ('IntersectionObserver' in win) {
     const navLinks = [...doc.querySelectorAll('.nav-list a[href^="#"], .contents nav a[href^="#"]')];
     const byId = new Map();
+    const navIds = [];
+    const chapterIds = [];
     navLinks.forEach((link) => {
       const id = link.getAttribute('href')?.slice(1);
       if (!id) return;
       if (!byId.has(id)) byId.set(id, []);
       byId.get(id).push(link);
     });
+    const visibleNav = new Set();
+    const visibleChapters = new Set();
+    byId.forEach((_, id) => {
+      const target = doc.getElementById(id);
+      if (!target) return;
+      if (target.classList.contains('chapter')) chapterIds.push(id);
+      else navIds.push(id);
+    });
+    const syncGroup = (selector, ids, visibleSet) => {
+      doc.querySelectorAll(selector).forEach((el) => el.classList.remove('is-active'));
+      const activeId = ids.find((id) => visibleSet.has(id));
+      if (activeId) {
+        (byId.get(activeId) || []).forEach((el) => el.classList.add('is-active'));
+      }
+    };
     const observer = new win.IntersectionObserver(
       (entries) => {
+        let touchNav = false;
+        let touchChapters = false;
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
           const id = entry.target.id;
-          const groupSelector = entry.target.classList.contains('chapter')
-            ? '.contents nav a[href^="#"]'
-            : '.nav-list a[href^="#"]';
-          doc.querySelectorAll(groupSelector).forEach((el) => el.classList.remove('is-active'));
-          (byId.get(id) || []).forEach((el) => el.classList.add('is-active'));
+          const isChapter = entry.target.classList.contains('chapter');
+          const set = isChapter ? visibleChapters : visibleNav;
+          if (entry.isIntersecting) set.add(id);
+          else set.delete(id);
+          if (isChapter) touchChapters = true;
+          else touchNav = true;
         });
+        if (touchNav) syncGroup('.nav-list a[href^="#"]', navIds, visibleNav);
+        if (touchChapters) syncGroup('.contents nav a[href^="#"]', chapterIds, visibleChapters);
       },
       { rootMargin: '-18% 0px -68% 0px', threshold: 0 },
     );
@@ -901,12 +946,21 @@ export function mountSiteUI(doc = document) {
       const target = doc.getElementById(id);
       if (target) observer.observe(target);
     });
+    win.addEventListener('scroll', () => {
+      if (win.scrollY <= 12 && visibleNav.size === 0) {
+        doc.querySelectorAll('.nav-list a[href^="#"]').forEach((el) => el.classList.remove('is-active'));
+      }
+    }, { passive: true });
   }
 
   // 2. 3D Quaternion Bearing-Spin Medallion & Reduced-Motion Gate
   const reducedQuery = win.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const isReducedMotion = () => Boolean(reducedQuery?.matches);
+  let snapActiveMedallion = null;
   const syncReducedMotion = () => {
-    doc.documentElement.classList.toggle('motion-paused', Boolean(reducedQuery?.matches));
+    const reduced = isReducedMotion();
+    doc.documentElement.classList.toggle('motion-paused', reduced);
+    if (reduced) snapActiveMedallion?.();
   };
   syncReducedMotion();
   reducedQuery?.addEventListener?.('change', syncReducedMotion);
@@ -949,6 +1003,25 @@ export function mountSiteUI(doc = document) {
         lastFrameTs = null;
       };
 
+      const snapToFace = (targetFace) => {
+        stopLoop();
+        const face = targetFace === 'com' ? 'com' : 'dev';
+        const q = face === 'com' ? [...QUAT_COM] : [...QUAT_DEV];
+        state = {
+          ...state,
+          mode: 'idle',
+          q,
+          omega: [0, 0, 0],
+          face,
+          active: false,
+          flipElapsed: 0,
+          flipStartQ: [...q],
+          flipTargetFace: face,
+        };
+        renderRotor();
+      };
+      snapActiveMedallion = () => snapToFace(state.face);
+
       const tick = (ts) => {
         if (dragging || !state.active) {
           rafId = null;
@@ -981,6 +1054,10 @@ export function mountSiteUI(doc = document) {
 
       const triggerFlip = () => {
         const nextFace = state.face === 'com' ? 'dev' : 'com';
+        if (isReducedMotion()) {
+          snapToFace(nextFace);
+          return;
+        }
         state = {
           ...state,
           mode: 'flip',
@@ -996,6 +1073,10 @@ export function mountSiteUI(doc = document) {
       };
 
       const applySpinImpulse = (dwx, dwy, dwz = 0) => {
+        if (isReducedMotion()) {
+          snapToFace(state.face);
+          return;
+        }
         let wx = (state.mode === 'spin' ? state.omega[0] : 0) + dwx;
         let wy = (state.mode === 'spin' ? state.omega[1] : 0) + dwy;
         let wz = (state.mode === 'spin' ? state.omega[2] : 0) + dwz;
@@ -1021,6 +1102,7 @@ export function mountSiteUI(doc = document) {
       });
 
       stage.addEventListener('pointerdown', (e) => {
+        if (dragging) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         stage.classList.add('is-pointer-mode');
         stopLoop();
@@ -1103,7 +1185,12 @@ export function mountSiteUI(doc = document) {
           return;
         }
 
-        const omega = computeReleaseVelocity(samples, upTime);
+        if (isReducedMotion()) {
+          snapToFace(state.face);
+          return;
+        }
+
+        const omega = e.type === 'pointercancel' ? [0, 0, 0] : computeReleaseVelocity(samples, upTime);
         state = {
           ...state,
           mode: 'spin',

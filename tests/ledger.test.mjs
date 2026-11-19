@@ -10,6 +10,8 @@ import {
   WHOLE_MONTH_PATTERN,
   filterBuilds,
   isAllowedDevLink,
+  mountShowcase,
+  parseUtcMs,
   timelineGeometry,
   wholeMonthLabel,
 } from '../ledger.mjs';
@@ -124,11 +126,30 @@ test('outbound links stay on the .dev allowlist and the private repos are never 
   assert.ok(strict.length >= 15, `expected live links in the showcase, found ${strict.length}`);
   assert.deepEqual(strict.filter((h) => !isAllowedDevLink(h)), []);
   // Page-wide: anything else must be one of the field-note standards citations.
-  const citations = new Set(['aws.amazon.com', 'www.w3.org', 'slsa.dev', 'opentelemetry.io']);
+  const citations = new Set([
+    'aws.amazon.com',
+    'www.w3.org',
+    'slsa.dev',
+    'opentelemetry.io',
+    'www.rfc-editor.org',
+  ]);
   const fieldNotes = anchorHrefs(slice('id="field-notes"', 'id="build-ledger"'));
   const hrefs = anchorHrefs(html);
   const bad = hrefs.filter((h) => !isAllowedDevLink(h) && !(citations.has(new URL(h).hostname) && fieldNotes.includes(h)));
   assert.deepEqual(bad, []);
+  for (const monograph of [
+    'landman-title-systems/index.html',
+    'workflow-automation-engineering/index.html',
+    'business-software-engineering/index.html',
+  ]) {
+    const monoHtml = readFileSync(join(root, monograph), 'utf8');
+    const monoBad = anchorHrefs(monoHtml).filter(
+      (h) => !isAllowedDevLink(h) && !citations.has(new URL(h).hostname),
+    );
+    assert.deepEqual(monoBad, [], `${monograph} off-allowlist links: ${monoBad.join(', ')}`);
+    assert.doesNotMatch(monoHtml, /github\.com\/spencerandtheteagues/, monograph);
+    assert.doesNotMatch(monoHtml, /https?:\/\/(?:www\.)?brandstream\.my/i, monograph);
+  }
   assert.doesNotMatch(html, /github\.com\/spencerandtheteagues/);
   assert.doesNotMatch(html, /https?:\/\/(?:www\.)?brandstream\.my/i);
   for (const live of ['https://title-desk.com/', 'https://desktop.title-desk.com/', 'https://artificiallandman.io/', 'https://apex-build.dev/', 'https://theharnesslab.com/']) {
@@ -194,6 +215,128 @@ test('filters partition the ledger and the timeline geometry stays inside the ch
 
 test('index.html is in sync with the data modules (run scripts/render-showcase.mjs)', () => {
   assert.equal(renderIndex(html), html);
+});
+
+test('timelineGeometry and parseUtcMs stay identical regardless of explicit Z or local timezone', () => {
+  assert.equal(parseUtcMs('2026-06-09T04:14:47'), Date.UTC(2026, 5, 9, 4, 14, 47));
+  const baseGeo = timelineGeometry(LEDGER_BUILDS);
+  const utcBuilds = LEDGER_BUILDS.map((b) => ({
+    ...b,
+    firstCommitIso: `${b.firstCommitIso}Z`,
+    latestCommitIso: `${b.latestCommitIso}Z`,
+  }));
+  assert.deepEqual(timelineGeometry(utcBuilds), baseGeo);
+  assert.equal(baseGeo.peak.label, 'August 2026');
+});
+
+test('showcase lightbox prevents default on arrow keys and clears stale img dimensions', () => {
+  const mkEl = () => {
+    const attrs = new Map();
+    const listeners = new Map();
+    return {
+      hidden: false,
+      textContent: '',
+      src: '',
+      alt: '',
+      dataset: {},
+      set width(v) { attrs.set('width', String(v)); },
+      get width() { return Number(attrs.get('width') || 0); },
+      set height(v) { attrs.set('height', String(v)); },
+      get height() { return Number(attrs.get('height') || 0); },
+      hasAttribute: (k) => attrs.has(k),
+      removeAttribute: (k) => attrs.delete(k),
+      addEventListener: (type, fn) => {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      dispatch(type, evt = {}) {
+        for (const fn of listeners.get(type) || []) fn(evt);
+      },
+    };
+  };
+  const img = mkEl();
+  const prev = mkEl();
+  const next = mkEl();
+  const closeBtn = mkEl();
+  const title = mkEl();
+  const counter = mkEl();
+  const caption = mkEl();
+  const dialog = mkEl();
+  dialog.open = false;
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; };
+  dialog.querySelector = (sel) => ({
+    '[data-lightbox-img]': img,
+    '[data-lightbox-title]': title,
+    '[data-lightbox-counter]': counter,
+    '[data-lightbox-caption]': caption,
+    '[data-lightbox-prev]': prev,
+    '[data-lightbox-next]': next,
+    '[data-lightbox-close]': closeBtn,
+  }[sel] || null);
+
+  const shot1 = mkEl();
+  shot1.dataset = { lightboxSrc: '/a.webp', lightboxAlt: 'A', lightboxTitle: 'One', lightboxCaption: 'C1', lightboxWidth: '1440', lightboxHeight: '900' };
+  const shot2 = mkEl();
+  shot2.dataset = { lightboxSrc: '/b.webp', lightboxAlt: 'B', lightboxTitle: 'Two', lightboxCaption: 'C2' };
+  const galBtn = mkEl();
+  const galPanel = mkEl();
+  galPanel.setAttribute = () => {};
+  const galImg = mkEl();
+  const galCode = mkEl();
+  const galTitle = mkEl();
+  const galCaption = mkEl();
+  const galZoom = mkEl();
+  galZoom.setAttribute = () => {};
+  const tab0 = mkEl();
+  tab0.id = 't0';
+  tab0.setAttribute = () => {};
+  tab0.classList = { toggle: () => {} };
+  const tab1 = mkEl();
+  tab1.id = 't1';
+  tab1.setAttribute = () => {};
+  tab1.classList = { toggle: () => {} };
+  const galleryRoot = {
+    querySelector: (sel) => ({
+      'script[type="application/json"][data-gallery-items]': {
+        textContent: JSON.stringify([
+          { src: '/a.webp', src640: '/a-640.webp', width: 1440, height: 900, group: 'G', title: 'One', caption: 'C1', alt: 'A' },
+          { src: '/b.webp', src640: '/b-640.webp', group: 'G', title: 'Two', caption: 'C2', alt: 'B' },
+        ]),
+      },
+      '[data-gallery-panel]': galPanel,
+      '[data-gallery-img]': galImg,
+      '[data-gallery-zoom]': galZoom,
+      '[data-gallery-code]': galCode,
+      '[data-gallery-title]': galTitle,
+      '[data-gallery-caption]': galCaption,
+    }[sel] || null),
+    querySelectorAll: (sel) => (sel === '[data-gallery-tab]' ? [tab0, tab1] : []),
+  };
+
+  const doc = {
+    getElementById: (id) => (id === 'showcase-lightbox' ? dialog : null),
+    querySelectorAll: (sel) => {
+      if (sel === '[data-gallery]') return [galleryRoot];
+      if (sel === '[data-lightbox-src]') return [shot1, shot2];
+      return [];
+    },
+    querySelector: () => null,
+  };
+
+  mountShowcase(doc);
+  shot1.dispatch('click');
+  assert.equal(img.width, 1440);
+  assert.equal(img.height, 900);
+  shot2.dispatch('click');
+  assert.equal(img.hasAttribute('width'), false);
+  assert.equal(img.hasAttribute('height'), false);
+
+  galZoom.dispatch('click');
+  let prevented = false;
+  dialog.dispatch('keydown', { key: 'ArrowRight', preventDefault: () => { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(counter.textContent, '2 / 2');
 });
 
 test('SEO, AI-engine discovery files, JSON-LD graphs, and subpage parity stay valid', () => {
