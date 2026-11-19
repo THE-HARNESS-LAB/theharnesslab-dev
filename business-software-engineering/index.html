@@ -10,6 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Engineering Reference">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Harness Lab Engineering Foundry">
@@ -17,19 +18,22 @@
 <meta property="og:description" content="Data models, default-deny tenant boundaries, idempotent API integrations, and end-to-end artifact verification.">
 <meta property="og:url" content="https://theharnesslab.dev/business-software-engineering/">
 <meta property="og:image" content="https://theharnesslab.dev/social-card.png">
+<meta property="og:image:secure_url" content="https://theharnesslab.dev/social-card.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Harness Lab Engineering Foundry (.dev) — Custom Business Software Engineering">
+<meta property="og:image:alt" content="The Harness Lab Engineering Foundry — obsidian and brushed-gold monogram card on black">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Custom Business Software Engineering | The Harness Lab (.dev)">
 <meta name="twitter:description" content="Data models, default-deny tenant boundaries, idempotent API integrations, and end-to-end artifact verification.">
 <meta name="twitter:image" content="https://theharnesslab.dev/social-card.png">
-<meta name="twitter:image:alt" content="The Harness Lab Engineering Foundry (.dev) — Custom Business Software Engineering">
+<meta name="twitter:image:alt" content="The Harness Lab Engineering Foundry — obsidian and brushed-gold monogram card on black">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/hermes-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/engineering.css">
 <script type="module" src="/engineering.mjs"></script>
 <script type="application/ld+json">
@@ -48,6 +52,7 @@
       "image": "https://theharnesslab.dev/social-card.png",
       "author": {
         "@type": "Person",
+        "@id": "https://theharnesslab.com/#founder",
         "name": "Spencer Teague",
         "url": "https://theharnesslab.dev/"
       },
@@ -195,6 +200,24 @@
     <h2>Scope a custom build with 100% client-owned handover</h2>
     <p>On our commercial studio flagship, The Harness Lab delivers <a class="inline-link" href="https://theharnesslab.com/website-design-development/">business websites</a>, <a class="inline-link" href="https://theharnesslab.com/custom-software-development/">custom software applications</a>, <a class="inline-link" href="https://theharnesslab.com/internal-tools-development/">internal operator tools</a>, <a class="inline-link" href="https://theharnesslab.com/api-integrations/">API integrations</a>, and <a class="inline-link" href="https://theharnesslab.com/ai-workflow-automation/">AI workflow harnesses</a>.</p>
 
+    <section class="faq-band" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Business software engineering questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q">How does The Harness Lab enforce multi-tenant isolation in SaaS and internal business software?</summary>
+          <div class="faq-a"><p>Authenticated tenant identity is bound directly into SQL queries, cache keys, worker job payloads, and outbound third-party provider profiles before any data is retrieved or disclosed, enforcing default-deny authorization across every route and background queue.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">How are Stripe payments, webhooks, and external API integrations made idempotent?</summary>
+          <div class="faq-a"><p>Every consequential write binds to a deterministic intent key, persists ATTEMPTING prior to crossing the network boundary, verifies webhook signatures fail-closed, and reconciles ambiguous timeouts against provider transaction receipts before allowing retries.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Where should business software use frontier LLMs versus deterministic code?</summary>
+          <div class="faq-a"><p>Frontier models handle unstructured document intake, classification, and bounded draft proposals, whereas fee math, ledger balances, access control, inventory reservations, and exact ownership fractions execute in deterministic, mutation-tested code.</p></div>
+        </details>
+      </div>
+    </section>
+
     <div class="hero-actions" style="margin-top:28px;">
       <a class="button primary" href="https://theharnesslab.com/#contact">Discuss a Business Software Build on .com ↗</a>
       <a class="button" href="https://theharnesslab.com/">Explore Shipped Client Platforms (.com) ↗</a>
@@ -245,6 +268,7 @@
           <li><a href="https://desktop.title-desk.com/">Title-Desk Agent ↗</a></li>
           <li><a href="https://artificiallandman.io/">Artificial Landman ↗</a></li>
           <li><a href="https://apex-build.dev/">APEX.BUILD ↗</a></li>
+          <li><a href="mailto:sales@theharnesslab.com">sales@theharnesslab.com</a></li>
         </ul>
       </div>
     </div>

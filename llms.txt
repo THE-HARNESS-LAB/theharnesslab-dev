@@ -23,13 +23,14 @@
 - **Perihelion Loop (`klh` v2.2 · 30,079 LOC · 62 commits):** Transactional Karpathy inner loop (`BASELINE -> PATCH -> UNIT_CHECK -> HOLDOUT_CHECK -> COUNCIL_REVIEW -> KEEP | GIT_RESET_HARD` + append-only `results.tsv`) over a typed outer DAG and fail-closed `cloudroom.dev` Linux VM fabric (`safety.ts`, sorted SHA-256 `transfer.ts` manifests, NFC/symlink quarantine, `null_tested_regression` witnesses, and kernel-isolated `klh forge` lawful no-copy reverse-engineering with `0.00%` shingle/asset overlap).
 - **Rogue Agents (22,582 LOC · 103 commits · 730/730 PASS):** Multi-agent command center running Claude, Codex, Antigravity, and Grok as co-leads under quota-governed multi-provider failover, Ollama Cloud subordinate workers, per-job isolated git worktrees, four-agent council endorsement votes, and evidence-bound final reports.
 - **Agent Browser Hub (23,406 LOC · 6 commits):** Authenticated MCP multi-agent browser fleet with isolated keyring-backed profiles, warm session pools, live operator watch/pause/takeover/handback controls, and human-owned credential suppression.
-- **Mythos OS (28,734 LOC · 62 commits · 17 surfaces):** Studio operating cockpit and 20,911-node persistent structural knowledge graph (`Graphify`) connecting work ledgers, delegation receipts, and cross-workstation autonomy bridges.
+- **Mythos OS (28,734 LOC · 62 commits · 17 operator surfaces (15 captured views on theharnesslab.com)):** Studio operating cockpit and 20,911-node persistent structural knowledge graph (`Graphify`) connecting work ledgers, delegation receipts, and cross-workstation autonomy bridges.
 - **12-Tool Pinned Verification Bench:** `fast-check`, `StrykerJS`, `ast-grep`, `dependency-cruiser`, `c8`, `Difftastic`, `Toxiproxy`, `Playwright`, `Perfetto`, `DuckDB`, `speedscope`, and `MCP Inspector`.
 - **27-Build Evolution Ledger (Jul 2025 – Nov 2026, snapshot as of 2026-11-18):** 27 verified builds, 1,031,828 deduplicated authored source lines (excluding `node_modules`, lockfiles, generated/vendored artifacts, and binaries), and 3,922 commits engineered in parallel (peak: 9 concurrent builds in flight in August 2026).
 
 ## Contact & Legal
 
-- Legal Entity: `The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129)` · Venue: `Tom Green County, Texas` · `© 2026 The Harness Lab LLC`
+- Legal Entity: `The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129)` · Formed: `August 25, 2026` · Managing Member: `Spencer Teague` · Venue: `Tom Green County, Texas` · `© 2026 The Harness Lab LLC`
 - Founder & Principal Systems Engineer: Spencer Teague (`sales@theharnesslab.com`)
 - Public & Commercial Contact: `sales@theharnesslab.com` | [https://theharnesslab.com/#contact](https://theharnesslab.com/#contact)
+- Legal Notices: [Legal Hub](https://theharnesslab.com/legal/) | [Website Terms](https://theharnesslab.com/legal/terms/) | [Privacy Notice](https://theharnesslab.com/legal/privacy/) | [Client Terms](https://theharnesslab.com/legal/client-terms/)
 - Security Contact: [https://theharnesslab.dev/.well-known/security.txt](https://theharnesslab.dev/.well-known/security.txt) (`mailto:sales@theharnesslab.com`)

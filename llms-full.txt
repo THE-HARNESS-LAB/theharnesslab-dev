@@ -69,8 +69,8 @@ Inspired by Andrej Karpathy's `autoresearch` discipline, every unit executes a p
 
 - **Rogue Agents (22,582 LOC · 103 commits · `730 / 730 PASS`):** Multi-agent desktop & CLI command center running Claude, Codex, Antigravity, and Grok side by side as co-leads under quota-governed multi-provider failover, subordinate Ollama Cloud workers, live 5-hour/weekly allowance meters, per-job isolated git worktrees, four-agent council endorsement votes, voice brainstorm rooms, and SHA-bound verification reports.
 - **Agent Browser Hub (23,406 LOC · 6 commits):** Authenticated multi-agent browser fleet over Model Context Protocol (MCP) with isolated keyring-backed profiles per agent, warm session pools, live operator watch/pause/takeover/handback controls, and credential-suppression guards so human operators retain sole custody of passwords and MFA.
-- **Mythos OS (28,734 LOC · 62 commits · 17 surfaces):** Internal studio operating system and `Graphify` persistent structural knowledge graph (20,911+ AST/module nodes) uniting work ledgers, delegation receipts, mail triage, and remote fleet telemetry.
-- **Claude-Estate Autonomy Bridges (39,726 repo LOC · 47,986 suite LOC · 66 commits · 2 Months):** Synchronized cross-workstation engineering doctrine (evidence gate, root-cause debugging gate, SSRF-fenced browser bridge, depth-capped peer review bridge, keyring-only secret custody, and supply-chain-verified installs).
+- **Mythos OS (28,734 LOC · 62 commits · 17 operator surfaces (15 captured views on theharnesslab.com)):** Internal studio operating system and `Graphify` persistent structural knowledge graph (20,911+ AST/module nodes) uniting work ledgers, delegation receipts, mail triage, and remote fleet telemetry.
+- **Claude-Estate Autonomy Bridges (39,726 repo LOC · 47,622 suite LOC · 66 commits · 2 Months):** Synchronized cross-workstation engineering doctrine (evidence gate, root-cause debugging gate, SSRF-fenced browser bridge, depth-capped peer review bridge, keyring-only secret custody, and supply-chain-verified installs).
 - **Workstation Integrity & Red-Teamed Lead Triage Daemon (High-Level Architecture):** Explainable Linux host-integrity sentinel with deterministic policy risk scoring, operator confirm-or-restore overlay, signed snapshot rollback, and validator-gated capability staging (2,519 LOC), paired with a scheduled read-only mail-triage daemon (1,396 LOC) featuring tool-less fenced classification and adversarial prompt-injection red-team evaluation tests.
 
 ---
@@ -156,7 +156,8 @@ Engineered across a 4-month campaign (`August–November 2026`, from the Aug 2 T
 
 ## 8. Legal Entity, Contact & Security Disclosure
 
-- **Legal Entity:** `The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129)` · Venue: `Tom Green County, Texas` · `© 2026 The Harness Lab LLC`
+- **Legal Entity:** `The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129)` · Formed: `August 25, 2026` · Managing Member: `Spencer Teague` · Venue: `Tom Green County, Texas` · `© 2026 The Harness Lab LLC`
 - **Principal Systems Engineer:** Spencer Teague — `sales@theharnesslab.com`
 - **Commercial Work Orders & Public Contact:** `https://theharnesslab.com/#contact` (`sales@theharnesslab.com`)
+- **Legal Notices:** `https://theharnesslab.com/legal/` · `https://theharnesslab.com/legal/terms/` · `https://theharnesslab.com/legal/privacy/` · `https://theharnesslab.com/legal/client-terms/`
 - **Security Policy:** `https://theharnesslab.dev/.well-known/security.txt` (`mailto:sales@theharnesslab.com`)

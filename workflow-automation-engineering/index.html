@@ -10,6 +10,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Engineering Reference">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Harness Lab Engineering Foundry">
@@ -17,19 +18,22 @@
 <meta property="og:description" content="Explicit state transitions, zero-trust tool boundaries, post-dispatch receipt reconciliation, and transactional Karpathy holdout gates.">
 <meta property="og:url" content="https://theharnesslab.dev/workflow-automation-engineering/">
 <meta property="og:image" content="https://theharnesslab.dev/social-card.png">
+<meta property="og:image:secure_url" content="https://theharnesslab.dev/social-card.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Harness Lab Engineering Foundry (.dev) — AI Workflow Automation Engineering">
+<meta property="og:image:alt" content="The Harness Lab Engineering Foundry — obsidian and brushed-gold monogram card on black">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Workflow Automation Engineering | The Harness Lab (.dev)">
 <meta name="twitter:description" content="Explicit state transitions, zero-trust tool boundaries, post-dispatch receipt reconciliation, and transactional Karpathy holdout gates.">
 <meta name="twitter:image" content="https://theharnesslab.dev/social-card.png">
-<meta name="twitter:image:alt" content="The Harness Lab Engineering Foundry (.dev) — AI Workflow Automation Engineering">
+<meta name="twitter:image:alt" content="The Harness Lab Engineering Foundry — obsidian and brushed-gold monogram card on black">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/hermes-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Spline+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/engineering.css">
 <script type="module" src="/engineering.mjs"></script>
 <script type="application/ld+json">
@@ -48,6 +52,7 @@
       "image": "https://theharnesslab.dev/social-card.png",
       "author": {
         "@type": "Person",
+        "@id": "https://theharnesslab.com/#founder",
         "name": "Spencer Teague",
         "url": "https://theharnesslab.dev/"
       },
@@ -195,6 +200,24 @@
 
     <h2>Operate the simulation or scope a production harness</h2>
     <p>Step through post-dispatch timeouts and Karpathy Loop holdout rejections in our <a class="inline-link" href="/#execution-lab">interactive Execution &amp; Karpathy Labs</a>, review the <a class="inline-link" href="/#verification-kit">12-tool verification bench</a>, or engage The Harness Lab commercially via <a class="inline-link" href="https://theharnesslab.com/ai-workflow-automation/">AI workflow automation services on theharnesslab.com</a>.</p>
+
+    <section class="faq-band" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Workflow automation engineering questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-q">How do typed DAG contracts make multi-agent AI workflows deterministic?</summary>
+          <div class="faq-a"><p>Every node in a Perihelion Loop work graph compiles to ONE JOB · ONE INPUT · ONE OUTPUT · FAILS AS, with schema-validated artifact edges, a hard cap of max 3 retries, a 2-dry-round stop rule, and deterministic code joins rather than LLM-controlled branch merges.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Why should a workflow enter UNCERTAIN instead of retrying after a network timeout?</summary>
+          <div class="faq-a"><p>A socket timeout after dispatch means the caller lost the response, not that the remote API failed. Retrying blindly risks double-charging, duplicate webhooks, or duplicate deliveries. Recording ATTEMPTING prior to dispatch and reconciling provider receipts from UNCERTAIN confirms completion without re-executing the external effect.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">How are untrusted documents and web pages fenced against prompt injection?</summary>
+          <div class="faq-a"><p>Retrieved documents, web pages, emails, and model outputs are treated strictly as untrusted data. Tool adapters derive authority solely from authenticated workflow scope, while cloudroom.dev VM execution enforces macAccessLevel === 'off', disconnected cloud GitHub, SHA-256 byte manifests, and local quarantine.</p></div>
+        </details>
+      </div>
+    </section>
 
     <div class="hero-actions" style="margin-top:28px;">
       <a class="button primary" href="https://theharnesslab.com/#contact">Open a Commercial Work Order on .com ↗</a>
