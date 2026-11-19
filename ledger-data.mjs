@@ -141,8 +141,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/brandstreams/05-brandstreams-post-rename-landing.webp",
       "src640": "/assets/showcase/brandstreams/05-brandstreams-post-rename-landing-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Post-rename BrandStreams landing page hero featuring the raised-neon metallic BrandStreams emblem, orbital circuitry, and updated AI workflow positioning.",
       "caption": "Post-rename BrandStreams landing page hero featuring the raised-neon metallic BrandStreams emblem, orbital circuitry, and updated AI workflow positioning."
     }
@@ -250,8 +250,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/apex-build/00-predecessor-starfish-prime-1440x900.webp",
       "src640": "/assets/showcase/apex-build/00-predecessor-starfish-prime-1440x900-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Historical Predecessor (Sep 2025, starfish-prime @ 2f22612): 'Neon Builder — Final' Mission Control showing the early 8-stage autonomous pipeline (planner, architect, scaffolder, coder, tester, packer, deployer, integrator), Spec Kit plan JSON, and streaming Live Log.",
       "caption": "Historical Predecessor (Sep 2025, starfish-prime @ 2f22612): 'Neon Builder — Final' Mission Control showing the early 8-stage autonomous pipeline (planner, architect, scaffolder, coder, tester, packer, deployer, integrator), Spec Kit plan JSON, and streaming Live Log."
     }
@@ -308,8 +308,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/silverguard-eldercare/01-welcome-login.webp",
       "src640": "/assets/showcase/silverguard-eldercare/01-welcome-login-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "SilverGuard ElderCare — Dual-role Caregiver Sign-In (LoginScreen.tsx) paired alongside the 7:1 WCAG-AAA High-Contrast Senior Home (SeniorHomeScreen.tsx)",
       "caption": "SilverGuard ElderCare — Dual-role Caregiver Sign-In (LoginScreen.tsx) paired alongside the 7:1 WCAG-AAA High-Contrast Senior Home (SeniorHomeScreen.tsx)"
     }
@@ -377,8 +377,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/apex-build/03-landing-latest-blue-steel-1440x900.webp",
       "src640": "/assets/showcase/apex-build/03-landing-latest-blue-steel-1440x900-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Latest APEX-BUILD Enterprise Blue-Steel Landing Hero (HEAD @ b6401bd): 'THE MOST ADVANCED AI APP BUILDER EVER CREATED' with neural core artwork, Kimi K2.6 Conductor 9-agent workspace preview, and live USD 0.144 / USD 0.500 build contract spend.",
       "caption": "Latest APEX-BUILD Enterprise Blue-Steel Landing Hero (HEAD @ b6401bd): 'THE MOST ADVANCED AI APP BUILDER EVER CREATED' with neural core artwork, Kimi K2.6 Conductor 9-agent workspace preview, and live USD 0.144 / USD 0.500 build contract spend."
     }
@@ -436,8 +436,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/spectre/01-entry-intelligence-overview-1440x900.webp",
       "src640": "/assets/showcase/spectre/01-entry-intelligence-overview-1440x900-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "SPECTER entry & intelligence command overview ('DASHBOARD :: OVERVIEW') with sidebar Tor/system status indicators, 4 KPI telemetry cards (1,024 Active Nodes, HIGH/CRITICAL Threat Level, 8.4M Intercepted Packets, 42 Identities Tracked), interactive SVG/Framer Motion network topology graph, and Recent Heuristic Alerts feed.",
       "caption": "SPECTER entry & intelligence command overview ('DASHBOARD :: OVERVIEW') with sidebar Tor/system status indicators, 4 KPI telemetry cards (1,024 Active Nodes, HIGH/CRITICAL Threat Level, 8.4M Intercepted Packets, 42 Identities Tracked), interactive SVG/Framer Motion network topology graph, and Recent Heuristic Alerts feed."
     }
@@ -494,8 +494,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/voxscript/01-landing.webp",
       "src640": "/assets/showcase/voxscript/01-landing-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "VoxScript — Clean dark-mode hero and instant YouTube / 1,000+ site video URL entry studio",
       "caption": "VoxScript — Clean dark-mode hero and instant YouTube / 1,000+ site video URL entry studio"
     }
@@ -539,8 +539,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/bounded-synthetic-life-experiment/01-landing.webp",
       "src640": "/assets/showcase/bounded-synthetic-life-experiment/01-landing-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "A Bounded Synthetic Life Experiment — Dual-page publication spread of the 12-page April 2026 research specification (Abstract, Executive Summary & Figure 1 architecture)",
       "caption": "A Bounded Synthetic Life Experiment — Dual-page publication spread of the 12-page April 2026 research specification (Abstract, Executive Summary & Figure 1 architecture)"
     }
@@ -646,7 +646,7 @@ export const LEDGER_BUILDS = Object.freeze([
     "liveUrl": null,
     "liveLabel": null,
     "idea": "Visual operating system and control center for managing autonomous coding harnesses, live Graphify knowledge-graph topology, background 'Dream engine' memory consolidation, and multi-provider quota telemetry in one dark cockpit.",
-    "architecture": "Next.js + React + TypeScript application (28,734 authored LOC across 176 source files) backed by Supabase REST/PostgreSQL persistence, interactive force-directed Graphify visualization, shell daemon bridges, and Playwright verification.",
+    "architecture": "Next.js + React + TypeScript application spanning 17 operator surfaces (15 captured views on theharnesslab.com; 28,734 authored LOC across 176 source files) backed by Supabase REST/PostgreSQL persistence, interactive force-directed Graphify visualization, shell daemon bridges, and Playwright verification.",
     "aiLandscape": {
       "openai": "GPT-5.4 / transitional GPT-5.5 builds and Codex parallel orchestration led OpenAI's stack as OpenAI began the 90-day deprecation window for legacy o3.",
       "anthropic": "Claude Opus 4.7 and Sonnet 4.6 carried engineering workloads through June until Anthropic launched 5th-generation Claude Sonnet 5 on June 30, 2026 (following the brief June 9 Fable 5 preview).",
@@ -762,8 +762,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/samara/01-landing.webp",
       "src640": "/assets/showcase/samara/01-landing-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Samara — Website-Reading AI Sales Agent Studio showing strict knowledge/product.md fact grounding, HONEST_ABOUT_AI toggle, and prospect recon entry",
       "caption": "Samara — Website-Reading AI Sales Agent Studio showing strict knowledge/product.md fact grounding, HONEST_ABOUT_AI toggle, and prospect recon entry"
     }
@@ -821,8 +821,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/settings-sentinel/01-gtk-alert-overlay.webp",
       "src640": "/assets/showcase/settings-sentinel/01-gtk-alert-overlay-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Settings Sentinel — Always-on-top GTK4 Layer Shell policy alert overlay flagging a high-risk privilege configuration change with diff inspection and instant snapshot rollback controls",
       "caption": "Settings Sentinel — Always-on-top GTK4 Layer Shell policy alert overlay flagging a high-risk privilege configuration change with diff inspection and instant snapshot rollback controls"
     }
@@ -879,8 +879,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/tractpilot-agent/01-workspace-home.webp",
       "src640": "/assets/showcase/tractpilot-agent/01-workspace-home-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "TractPilot Agent v0.1.0 (Aug 2026 Title-Desk Predecessor) — Local-first landman workspace & 5-step source index pipeline",
       "caption": "TractPilot Agent v0.1.0 (Aug 2026 Title-Desk Predecessor) — Local-first landman workspace & 5-step source index pipeline"
     }
@@ -929,8 +929,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/crg-proud-heisenberg/01-boundary-star-instability.webp",
       "src640": "/assets/showcase/crg-proud-heisenberg/01-boundary-star-instability-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "CRG Quantum Gravity — Boundary-Star Instability theorem, 2^n boundary hinge incidence geometry, and factor-2.0 defect convergence across 1→4 (B=4) and 2→6 (B=3) towers",
       "caption": "CRG Quantum Gravity — Boundary-Star Instability theorem, 2^n boundary hinge incidence geometry, and factor-2.0 defect convergence across 1→4 (B=4) and 2→6 (B=3) towers"
     }
@@ -973,7 +973,7 @@ export const LEDGER_BUILDS = Object.freeze([
         "pct": 0.9
       }
     ],
-    "lineage": "Lineage: TractPilot Agent → HARNESS-LAB-BUILDS | THE-HARNESS-LAB/titledesk-agent · HARNESS-LAB-BUILDS",
+    "lineage": "Lineage: TractPilot Agent → Title-Desk Agent | THE-HARNESS-LAB/titledesk-agent",
     "liveUrl": "https://desktop.title-desk.com/",
     "liveLabel": "desktop.title-desk.com",
     "idea": "The Title-Desk desktop app (Title-Desk Agent across Windows, macOS, and Linux) built for practicing petroleum landmen examining Texas mineral title (one county per run, current mineral interest owners only). Turns scanned county clerk deed books and local folders into source-linked runsheets, exact-fraction mineral/NMA ownership ledgers, and draft four-sheet client Excel workbooks for review by a qualified landman or attorney — running zero-cost local OCR first so landmen pay zero per-page cloud OCR fees and keep confidential deeds local.",
@@ -991,7 +991,7 @@ export const LEDGER_BUILDS = Object.freeze([
       },
       {
         "date": "2026-10-27",
-        "branch": "HARNESS-LAB-BUILDS",
+        "branch": "titledesk-agent/repair",
         "message": "Fix progress bar stalling at 16% across Round 1 reading and derivation"
       },
       {
@@ -1001,12 +1001,12 @@ export const LEDGER_BUILDS = Object.freeze([
       },
       {
         "date": "2026-10-07",
-        "branch": "HARNESS-LAB-BUILDS",
+        "branch": "titledesk-agent/main",
         "message": "Engine: a decedent written with an initial who could be either of two namesake holders takes no estate"
       },
       {
         "date": "2026-10-01",
-        "branch": "HARNESS-LAB-BUILDS",
+        "branch": "titledesk-agent/main",
         "message": "A sheriff and the State are not surnames; the index is merged once per search, not once per row"
       },
       {
@@ -1018,8 +1018,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/titledesk/04-workspace-runsheet.webp",
       "src640": "/assets/showcase/titledesk/04-workspace-runsheet-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Title-Desk Agent v0.2.19 — Source-linked chronological runsheet with automatic chain-of-title gap flagging",
       "caption": "Title-Desk Agent v0.2.19 — Source-linked chronological runsheet with automatic chain-of-title gap flagging"
     }
@@ -1072,8 +1072,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/records-site/01-landing-clerk-index.webp",
       "src640": "/assets/showcase/records-site/01-landing-clerk-index-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Escalera County Clerk Demo Portal — Public Grantor/Grantee search portal built for Title-Desk demos",
       "caption": "Escalera County Clerk Demo Portal — Public Grantor/Grantee search portal built for Title-Desk demos"
     }
@@ -1130,8 +1130,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/paystub-creator/01-landing.webp",
       "src640": "/assets/showcase/paystub-creator/01-landing-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Paystub Studio — Private, zero-cloud split-pane workspace with local browser snapshots, JSON/HTML backup, and live US Letter preview",
       "caption": "Paystub Studio — Private, zero-cloud split-pane workspace with local browser snapshots, JSON/HTML backup, and live US Letter preview"
     }
@@ -1178,7 +1178,7 @@ export const LEDGER_BUILDS = Object.freeze([
     "liveUrl": null,
     "liveLabel": null,
     "idea": "Foundational cross-machine autonomy layer uniting Linux & macOS R&D workstations and isolated Linux cloud nodes: an SSRF-hardened, prompt-injection-fenced Playwright Chrome bridge (browser-bridge), a multi-turn peer-consultation bridge to Codex (ai-bridge), local push-to-talk voice (agent-voice-runtime), and the shared skills/handbook/verification repository (claude-estate).",
-    "architecture": "Python + TypeScript + Node.js/Playwright + Bash estate infrastructure totaling 47,986 authored source LOC (39,726 LOC in claude-estate, 7,087 LOC in browser-bridge, 589 LOC in ai-bridge, 220 LOC in agent-voice-runtime).",
+    "architecture": "Python + TypeScript + Node.js/Playwright + Bash estate infrastructure totaling 47,622 authored source LOC (39,726 LOC in claude-estate, 7,087 LOC in browser-bridge, 589 LOC in ai-bridge, 220 LOC in agent-voice-runtime).",
     "aiLandscape": {
       "openai": "OpenAI's GPT-5.6 family (Sol flagship, Terra mid-tier, Luna fast tier, launched July 2026 with ultra parallel agent mode) received major August 2026 API price cuts (up to 80% on Luna, 20%+ on Sol/Terra) and Cerebras Ultrafast previews; legacy o3 retired in late August.",
       "anthropic": "Claude Opus 5 (launched July 24, 2026) and Claude Sonnet 5 (June 30, 2026) delivered full 5th-generation agentic coding and verification.",
@@ -1188,8 +1188,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/claude-estate/01-landing-estate-architecture.webp",
       "src640": "/assets/showcase/claude-estate/01-landing-estate-architecture-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Claude Estate — 56-skill security & verification harness, SSRF-fenced Browser Bridge, AI Peer Bridge & Voice Runtime",
       "caption": "Claude Estate — 56-skill security & verification harness, SSRF-fenced Browser Bridge, AI Peer Bridge & Voice Runtime"
     }
@@ -1357,8 +1357,8 @@ export const LEDGER_BUILDS = Object.freeze([
       }
     ],
     "lineage": "agent-browser-hub",
-    "liveUrl": null,
-    "liveLabel": null,
+    "liveUrl": "#harness-vitrine",
+    "liveLabel": "Agent Browser Hub vitrine, Chapter I",
     "idea": "Solves browser profile collisions and session conflicts when multiple AI agents (Claude, Codex, Antigravity, Hermes) need authenticated Chrome access simultaneously — providing lease-based tab/profile coordination, native macOS Keychain / GNOME libsecret profile unlocking, security/SSRF guardrails, recovery controls, and a live operator dashboard.",
     "architecture": "TypeScript + Node.js multi-surface hub (23,406 authored LOC across 67 files; grew +12,032 LOC in a single-day 6-commit engineering sprint on Oct 26, 2026) exposing a CLI, MCP stdio & HTTP servers, on-demand hub daemon, native keyring adapters, and an HTML/JS operator dashboard.",
     "aiLandscape": {
@@ -1569,8 +1569,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/titledesk-hosted/04-workspace-live-examination.webp",
       "src640": "/assets/showcase/titledesk-hosted/04-workspace-live-examination-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Title-Desk (title-desk.com) — Live Dual-Session Examination Console & Optical Strata Scanner in flight",
       "caption": "Title-Desk (title-desk.com) — Live Dual-Session Examination Console & Optical Strata Scanner in flight"
     }
@@ -1634,8 +1634,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/artificial-landman/04-workspace-live-examination.webp",
       "src640": "/assets/showcase/artificial-landman/04-workspace-live-examination-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Artificial Landman (artificiallandman.io) — Live Dual-Model Examination Console & Optical Strata Scanner in flight",
       "caption": "Artificial Landman (artificiallandman.io) — Live Dual-Model Examination Console & Optical Strata Scanner in flight"
     }
@@ -1693,8 +1693,8 @@ export const LEDGER_BUILDS = Object.freeze([
     "shot": {
       "src": "/assets/showcase/harnesslab-inbox-watch/01-landing-triage-pipeline.webp",
       "src640": "/assets/showcase/harnesslab-inbox-watch/01-landing-triage-pipeline-640.webp",
-      "width": 1600,
-      "height": 1000,
+      "width": 2880,
+      "height": 1800,
       "alt": "Harness Lab Lead Triage Daemon — 24/7 Read-Only Mail Cursor, Zero-Miss Triage & Prompt-Injection Containment",
       "caption": "Harness Lab Lead Triage Daemon — 24/7 Read-Only Mail Cursor, Zero-Miss Triage & Prompt-Injection Containment"
     }
@@ -1751,10 +1751,10 @@ export const TRENCH_CAMPAIGNS = Object.freeze([
       ['2026-11-15', 'artificiallandman/main', 'Verified live Reeves County dual-examiner run + 4-tab .xlsx export & Resend delivery'],
       ['2026-11-14', 'site/survey-redesign', 'Publish the Title-Desk survey redesign with staged workspace launch'],
       ['2026-11-03', 'codex/close-source-facts', 'Bound source correction passes to verified image evidence and persistent progress limits'],
-      ['2026-10-27', 'HARNESS-LAB-BUILDS', 'Fix progress bar stalling at 16% across Round 1 reading and derivation'],
+      ['2026-10-27', 'titledesk-agent/repair', 'Fix progress bar stalling at 16% across Round 1 reading and derivation'],
       ['2026-10-16', 'codex/courthousedirect', 'Look up a stated source deed on CourthouseDirect when the records index has no row for it'],
-      ['2026-10-07', 'HARNESS-LAB-BUILDS', 'Engine: a decedent written with an initial who could be either of two namesake holders takes no estate'],
-      ['2026-10-01', 'HARNESS-LAB-BUILDS', 'A sheriff and the State are not surnames; the index is merged once per search, not once per row'],
+      ['2026-10-07', 'titledesk-agent/main', 'Engine: a decedent written with an initial who could be either of two namesake holders takes no estate'],
+      ['2026-10-01', 'titledesk-agent/main', 'A sheriff and the State are not surnames; the index is merged once per search, not once per row'],
       ['2026-08-06', 'root/initial', 'Title-Desk Agent — offline title research assistant for landmen'],
     ],
     links: [
@@ -1820,7 +1820,7 @@ export const TRENCH_CAMPAIGNS = Object.freeze([
     meta: '5 Months · 1,064 APEX Commits',
     headline: 'When off-the-shelf agent loops stalled or misreported, we built our own machinery.',
     summary:
-      "Standard agent wrappers report 'done' while tests are failing or workers are dead. Across 1,064 commits on APEX.BUILD, 103 on Rogue Agents, 62 on Perihelion Loop (klh v2.2 on a hardened cloudroom.dev fabric) and 17 operator surfaces in Mythos OS, we built the deterministic harnesses, councils and sandboxes that create, fix and carry out lawful no-copy reverse-engineering at verified quality.",
+      "Standard agent wrappers report 'done' while tests are failing or workers are dead. Across 1,064 commits on APEX.BUILD, 103 on Rogue Agents, 62 on Perihelion Loop (klh v2.2 on a hardened cloudroom.dev fabric) and 17 operator surfaces in Mythos OS (15 captured views on theharnesslab.com), we built the deterministic harnesses, councils and sandboxes that create, fix and carry out lawful no-copy reverse-engineering at verified quality.",
     metrics: [
       ['1,064', 'APEX.BUILD commits (966 on main)'],
       ['377,197', 'APEX.BUILD authored LOC'],

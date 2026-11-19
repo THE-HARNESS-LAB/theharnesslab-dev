@@ -18,6 +18,8 @@ const esc = (v) =>
     .replace(/"/g, '&quot;');
 const jsonForScript = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 const pad = (n) => String(n).padStart(2, '0');
+const plural = (n, singular, pluralWord = `${singular}s`) => `${formatInt(n)} ${n === 1 ? singular : pluralWord}`;
+const stripLineagePrefix = (v) => String(v ?? '').replace(/^(?:Lineage\s*[:·]\s*)+/i, '');
 const isExternal = (href) => /^https?:/i.test(href);
 const link = (href, label, cls = 'text-link') =>
   `<a class="${cls}" href="${esc(href)}">${esc(label)} ${isExternal(href) ? '↗' : '→'}</a>`;
@@ -90,7 +92,7 @@ function renderChart() {
   const rows = LEDGER_BUILDS.map((b, i) => {
     const r = geo.rows[i];
     const label = b.shortTitle.length > 34 ? `${b.shortTitle.slice(0, 32)}…` : b.shortTitle;
-    return `<a class="tl-row" href="#build-${b.slug}" data-bar-tiers="${b.tiers.join(' ')}"><title>${esc(b.shortTitle)} · ${esc(b.monthsLabel)} · ${formatInt(b.commits)} commits · ${formatInt(b.latestLoc)} LOC</title><rect class="tl-hit" x="0" y="${r.y - 11}" width="${geo.width}" height="22"/><text class="tl-label" x="${geo.labelWidth - 12}" y="${r.y + 4}">${esc(label)}</text><rect class="tl-bar tl-bar--${primaryTier(b)}" x="${r.x}" y="${r.y - 6}" width="${r.w}" height="12" rx="2"/></a>`;
+    return `<a class="tl-row" href="#build-${b.slug}" data-bar-tiers="${b.tiers.join(' ')}"><title>${esc(b.shortTitle)} · ${esc(b.monthsLabel)} · ${plural(b.commits, 'commit')} · ${formatInt(b.latestLoc)} LOC</title><rect class="tl-hit" x="0" y="${r.y - 11}" width="${geo.width}" height="22"/><text class="tl-label" x="${geo.labelWidth - 12}" y="${r.y + 4}">${esc(label)}</text><rect class="tl-bar tl-bar--${primaryTier(b)}" x="${r.x}" y="${r.y - 6}" width="${r.w}" height="12" rx="2"/></a>`;
   }).join('\n          ');
   return {
     peak: geo.peak,
@@ -119,7 +121,7 @@ function renderCampaigns() {
             ${c.walls.map((w) => `<li><p class="trench-broke"><span class="eyebrow">What broke</span>${esc(w.broke)}</p><p class="trench-solved"><span class="eyebrow">How we engineered through it</span>${esc(w.solved)}</p></li>`).join('\n            ')}
           </ol>
           <details class="build-details trench-log">
-            <summary>Verbatim git trail · ${c.gitLog.length} commits</summary>
+            <summary>Verbatim git trail · ${plural(c.gitLog.length, 'commit')}</summary>
             <ol class="git-trail">
               ${c.gitLog.map(([d, br, msg]) => `<li><time datetime="${d}">${d}</time><code>${esc(br)}</code><span>${esc(msg)}</span></li>`).join('\n              ')}
             </ol>
@@ -147,12 +149,12 @@ function renderCard(b) {
     : '';
   const ai = b.aiLandscape;
   const trail = [
-    `<li><time datetime="${b.firstCommitIso}">${esc(b.firstCommitDisplay)}</time><code>${esc(b.firstCommitSha)}</code><span>First commit · ${formatInt(b.initialLoc)} LOC · ${formatInt(b.initialFiles)} files</span></li>`,
+    `<li><time datetime="${b.firstCommitIso}">${esc(b.firstCommitDisplay)}</time><code>${esc(b.firstCommitSha)}</code><span>First commit · ${formatInt(b.initialLoc)} LOC · ${plural(b.initialFiles, 'file')}</span></li>`,
     ...b.gitTrail
       .slice()
       .reverse()
       .map((r) => `<li><time datetime="${r.date}">${r.date}</time><code>${esc(r.branch)}</code><span>${esc(r.message)}</span></li>`),
-    `<li><time datetime="${b.latestCommitIso}">${esc(b.latestCommitDisplay)}</time><code>${esc(b.latestCommitSha)}</code><span>Latest commit · ${formatInt(b.latestLoc)} LOC · ${formatInt(b.latestFiles)} files</span></li>`,
+    `<li><time datetime="${b.latestCommitIso}">${esc(b.latestCommitDisplay)}</time><code>${esc(b.latestCommitSha)}</code><span>Latest commit · ${formatInt(b.latestLoc)} LOC · ${plural(b.latestFiles, 'file')}</span></li>`,
   ].join('\n              ');
   const window = b.startMonthLabel === b.endMonthLabel ? b.startMonthLabel : `${b.startMonthLabel} – ${b.endMonthLabel}`;
   const langs = b.languages.length ? `<p class="build-langs">${b.languages.map((l) => `${esc(l.name)} ${l.pct}%`).join(' · ')}</p>` : '';
@@ -189,7 +191,7 @@ function renderCard(b) {
             <ol class="git-trail">
               ${trail}
             </ol>
-            <p class="build-lineage">Lineage · ${esc(b.lineage)}</p>
+            <p class="build-lineage">Lineage · ${esc(stripLineagePrefix(b.lineage))}</p>
           </details>
           ${b.liveUrl ? `<p class="build-live">${link(b.liveUrl, b.liveLabel)}</p>` : ''}
         </article>`;
