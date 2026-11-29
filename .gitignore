@@ -1,2 +1,5 @@
 .verify-output/
 .scratch/
+
+.analytics.env
+analytics-config.json
