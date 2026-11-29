@@ -1,0 +1,118 @@
+/* "Talk to Spencer" launcher styles (loaded inside the launcher's shadow root,
+ * so nothing here touches the host page and the host page cannot restyle it). */
+:host {
+  all: initial;
+}
+
+.launcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147482900; /* below consent prompts, which must win */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 5px 18px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 168, 78, 0.7);
+  background: linear-gradient(180deg, #1b150e 0%, #0a0806 100%);
+  color: #f6de9c;
+  font: 700 13px/1 "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 3px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(246, 222, 156, 0.3);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease;
+}
+.launcher:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.55),
+    0 0 0 3px rgba(217, 168, 78, 0.25),
+    inset 0 1px 0 rgba(246, 222, 156, 0.4);
+}
+.launcher:focus-visible {
+  outline: 2px solid #f6de9c;
+  outline-offset: 3px;
+}
+
+.launcher img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(246, 222, 156, 0.75);
+}
+
+.dot {
+  position: absolute;
+  left: 39px;
+  bottom: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3ddc84;
+  border: 2px solid #0a0806;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.panel {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 2147482900; /* below consent prompts, which must win */
+  width: 380px;
+  height: min(640px, calc(100vh - 110px));
+  border-radius: 16px;
+  overflow: hidden;
+  background: #050505;
+  border: 1px solid rgba(217, 168, 78, 0.5);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #050505;
+}
+
+@media (max-width: 520px) {
+  .launcher {
+    right: 12px;
+    bottom: 12px;
+    padding-right: 14px;
+    font-size: 12px;
+  }
+  .panel {
+    left: 8px;
+    right: 8px;
+    bottom: 72px;
+    width: auto;
+    height: calc(100vh - 88px);
+    height: calc(100dvh - 88px);
+  }
+}
+
+@media print {
+  .launcher,
+  .panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher {
+    transition: none;
+  }
+}
