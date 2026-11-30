@@ -31,7 +31,7 @@
 
 ## Contact & Legal
 
-- Legal Entity: `The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129)` · Venue: `Tom Green County, Texas` · `© 2026 The Harness Lab LLC`
+- Legal Entity: `The Harness Lab LLC, a Texas limited liability company (Texas SOS File No. 806765129)` · `Member, NVIDIA Inception Program` · Venue: `Tom Green County, Texas` · `© 2026 The Harness Lab LLC`
 - Founder & Principal Systems Engineer: Spencer Teague (`sales@theharnesslab.com`)
 - Public & Commercial Contact: `sales@theharnesslab.com` | [https://theharnesslab.com/#contact](https://theharnesslab.com/#contact)
 - Security Contact: [https://theharnesslab.dev/.well-known/security.txt](https://theharnesslab.dev/.well-known/security.txt) (`mailto:sales@theharnesslab.com`)
