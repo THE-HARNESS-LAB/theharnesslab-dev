@@ -2576,6 +2576,21 @@ tr:last-child td {
     font-size: 0.65rem;
     gap: 6px;
   }
+  /* Homepage and About carry one more item than the chapter nav. */
+  .nav-dense .nav-list {
+    gap: 6px;
+  }
+  .nav-dense .nav-list a {
+    font-size: 0.68rem;
+  }
+  .nav-dense .main-nav {
+    gap: 8px;
+  }
+  .nav-dense .com-bridge-btn {
+    padding: 5px 8px;
+    font-size: 0.6rem;
+    gap: 6px;
+  }
 }
 
 @media (max-width: 1180px) {
@@ -3708,6 +3723,77 @@ summary::-webkit-details-marker {
 @media (prefers-reduced-motion: reduce) {
   .tl-row {
     transition: none;
+  }
+}
+
+/* About / founder page. Scoped so other routes keep their existing layout. */
+.about-block h2 {
+  margin-top: 0;
+}
+
+.founder-layout {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px 22px;
+  align-items: start;
+}
+
+.founder-portrait {
+  width: 112px;
+  height: 112px;
+  border-radius: 4px;
+  border: 1px solid var(--hair-strong);
+  object-fit: cover;
+}
+
+.about-block .founder-name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.28rem, 2vw, 1.62rem);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  color: #fcf7ec;
+  text-shadow: var(--extrude-subhead);
+}
+
+.about-block .founder-role {
+  margin: 8px 0 14px;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.about-block p,
+.about-products,
+.about-contact {
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.82;
+}
+
+.about-block p {
+  margin: 0 0 16px;
+}
+
+.about-products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.about-contact {
+  font-style: normal;
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .founder-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -400,6 +400,43 @@ test('SHARED-FACTS naming, legal entity, OPSEC scrub, security.txt, and accessib
     }
   }
 
+  assert.match(html, /href="\/about\/">About</);
+  assert.match(html, /href="\/about\/">About · Founder &amp; Leadership</);
+  const about = readFileSync(join(root, 'about/index.html'), 'utf8');
+  assert.match(about, /<h2>Founder &amp; Leadership<\/h2>/);
+  assert.match(about, /Spencer Allen Teague/);
+  assert.match(about, /Founder &amp; CEO/);
+  assert.match(about, /no other human leadership or staff/i);
+  assert.match(about, /spencer@theharnesslab\.com/);
+  assert.match(about, /https:\/\/spencerteague\.com\//);
+  assert.match(about, /https:\/\/title-desk\.com\//);
+  assert.match(about, /https:\/\/ailandman\.io\//);
+  assert.match(about, /https:\/\/artificiallandman\.io\//);
+  assert.match(about, /https:\/\/brandstream\.my\//);
+  assert.match(about, /https:\/\/apex-build\.dev\//);
+  assert.match(about, /San Angelo, Texas/);
+  const aboutLd = JSON.parse(about.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+  const aboutOrg = aboutLd['@graph'].find((node) => node['@type'] === 'Organization');
+  const aboutPerson = aboutLd['@graph'].find((node) => node['@type'] === 'Person');
+  assert.equal(aboutOrg.founder['@id'], aboutPerson['@id']);
+  assert.equal(aboutOrg.address.addressLocality, 'San Angelo');
+  assert.equal(aboutOrg.address.addressRegion, 'TX');
+  assert.equal(aboutOrg.address.addressCountry, 'US');
+  assert.equal(aboutPerson.jobTitle, 'Founder & CEO');
+  assert.equal(aboutPerson.name, 'Spencer Allen Teague');
+  for (const url of [
+    'https://title-desk.com/',
+    'https://ailandman.io/',
+    'https://artificiallandman.io/',
+    'https://brandstream.my/',
+    'https://apex-build.dev/',
+    'https://spencerteague.com/',
+  ]) {
+    assert.ok(aboutOrg.sameAs.includes(url), url);
+    assert.ok(aboutPerson.sameAs.includes(url), url);
+  }
+  assert.match(readFileSync(join(root, 'sitemap.xml'), 'utf8'), /https:\/\/theharnesslab\.dev\/about\//);
+
   assert.match(checkedFiles['ledger-data.mjs'], /private investor Jayson Powers/);
   assert.match(html, /Verifiable autonomous harnesses <br>&amp; deterministic <em>state machines\.<\/em>/);
   assert.match(html, /<pre tabindex="0" aria-label="Executable step contract TypeScript definition">/);
