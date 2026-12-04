@@ -3731,6 +3731,10 @@ summary::-webkit-details-marker {
   margin-top: 0;
 }
 
+.about-block + .about-block {
+  margin-top: clamp(28px, 3.6vw, 42px);
+}
+
 .founder-layout {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
@@ -3763,6 +3767,14 @@ summary::-webkit-details-marker {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+}
+
+.leadership-entry {
+  margin-top: 8px;
+}
+
+.leadership-entry .founder-role {
+  margin-bottom: 0;
 }
 
 .about-block p,
