@@ -407,7 +407,12 @@ test('SHARED-FACTS naming, legal entity, OPSEC scrub, security.txt, and accessib
   assert.match(about, /Spencer Allen Teague/);
   assert.match(about, /Founder &amp; CEO/);
   assert.match(about, /<h3 class="founder-name">Jayson Powers<\/h3>/);
-  assert.match(about, /Chief Financial Officer/);
+  assert.match(about, /Chief Financial Officer &amp; Second in Command/);
+  assert.match(about, /Jayson Austin Powers is a retired U\.S\. Air Force Technical Sergeant who served a 20-year career/);
+  assert.match(about, /one of its first investors/);
+  assert.match(about, /<h2>Our products<\/h2>/);
+  assert.match(about, /He is the sole founder\./);
+  assert.doesNotMatch(about, /Products he built/);
   assert.doesNotMatch(about, /no other human leadership or staff/i);
   assert.doesNotMatch(about, /only person/i);
   assert.match(about, /spencer@theharnesslab\.com/);
@@ -422,9 +427,12 @@ test('SHARED-FACTS naming, legal entity, OPSEC scrub, security.txt, and accessib
   const aboutOrg = aboutLd['@graph'].find((node) => node['@type'] === 'Organization');
   const aboutPeople = aboutLd['@graph'].filter((node) => node['@type'] === 'Person');
   const aboutPerson = aboutPeople.find((node) => node.name === 'Spencer Allen Teague');
-  const aboutCfo = aboutPeople.find((node) => node.name === 'Jayson Powers');
+  const aboutCfo = aboutPeople.find((node) => node.alternateName === 'Jayson Powers');
   assert.equal(aboutOrg.founder['@id'], aboutPerson['@id']);
+  assert.equal(aboutCfo.name, 'Jayson Austin Powers');
   assert.equal(aboutCfo.jobTitle, 'Chief Financial Officer');
+  assert.match(aboutCfo.description, /retired U\.S\. Air Force Technical Sergeant/);
+  assert.match(aboutCfo.description, /second in command/);
   assert.equal(aboutCfo.worksFor['@id'], aboutOrg['@id']);
   assert.equal(aboutCfo.worksFor.name, 'The Harness Lab LLC');
   assert.equal(aboutCfo.email, undefined);
