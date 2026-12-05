@@ -400,6 +400,62 @@ test('SHARED-FACTS naming, legal entity, OPSEC scrub, security.txt, and accessib
     }
   }
 
+  assert.match(html, /href="\/about\/">About</);
+  assert.match(html, /href="\/about\/">About · Founder &amp; Leadership</);
+  const about = readFileSync(join(root, 'about/index.html'), 'utf8');
+  assert.match(about, /<h2>Founder &amp; Leadership<\/h2>/);
+  assert.match(about, /Spencer Allen Teague/);
+  assert.match(about, /Founder &amp; CEO/);
+  assert.match(about, /<h3 class="founder-name">Jayson Powers<\/h3>/);
+  assert.match(about, /Chief Financial Officer &amp; Second in Command/);
+  assert.match(about, /Jayson Austin Powers is a retired U\.S\. Air Force Technical Sergeant who served a 20-year career/);
+  assert.match(about, /one of its first investors/);
+  assert.match(about, /<h2>Our products<\/h2>/);
+  assert.match(about, /He is the sole founder\./);
+  assert.doesNotMatch(about, /Products he built/);
+  assert.doesNotMatch(about, /no other human leadership or staff/i);
+  assert.doesNotMatch(about, /only person/i);
+  assert.match(about, /spencer@theharnesslab\.com/);
+  assert.match(about, /https:\/\/spencerteague\.com\//);
+  assert.match(about, /https:\/\/title-desk\.com\//);
+  assert.match(about, /https:\/\/ailandman\.io\//);
+  assert.match(about, /https:\/\/artificiallandman\.io\//);
+  assert.match(about, /https:\/\/brandstream\.my\//);
+  assert.match(about, /https:\/\/apex-build\.dev\//);
+  assert.match(about, /San Angelo, Texas/);
+  const aboutLd = JSON.parse(about.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+  const aboutOrg = aboutLd['@graph'].find((node) => node['@type'] === 'Organization');
+  const aboutPeople = aboutLd['@graph'].filter((node) => node['@type'] === 'Person');
+  const aboutPerson = aboutPeople.find((node) => node.name === 'Spencer Allen Teague');
+  const aboutCfo = aboutPeople.find((node) => node.alternateName === 'Jayson Powers');
+  assert.equal(aboutOrg.founder['@id'], aboutPerson['@id']);
+  assert.equal(aboutCfo.name, 'Jayson Austin Powers');
+  assert.equal(aboutCfo.jobTitle, 'Chief Financial Officer');
+  assert.match(aboutCfo.description, /retired U\.S\. Air Force Technical Sergeant/);
+  assert.match(aboutCfo.description, /second in command/);
+  assert.equal(aboutCfo.worksFor['@id'], aboutOrg['@id']);
+  assert.equal(aboutCfo.worksFor.name, 'The Harness Lab LLC');
+  assert.equal(aboutCfo.email, undefined);
+  assert.equal(aboutCfo.image, 'https://theharnesslab.dev/assets/people/jayson-powers.jpg');
+  assert.match(about, /src="\/assets\/people\/jayson-powers\.jpg"/);
+  assert.equal(aboutOrg.address.addressLocality, 'San Angelo');
+  assert.equal(aboutOrg.address.addressRegion, 'TX');
+  assert.equal(aboutOrg.address.addressCountry, 'US');
+  assert.equal(aboutPerson.jobTitle, 'Founder & CEO');
+  assert.equal(aboutPerson.name, 'Spencer Allen Teague');
+  for (const url of [
+    'https://title-desk.com/',
+    'https://ailandman.io/',
+    'https://artificiallandman.io/',
+    'https://brandstream.my/',
+    'https://apex-build.dev/',
+    'https://spencerteague.com/',
+  ]) {
+    assert.ok(aboutOrg.sameAs.includes(url), url);
+    assert.ok(aboutPerson.sameAs.includes(url), url);
+  }
+  assert.match(readFileSync(join(root, 'sitemap.xml'), 'utf8'), /https:\/\/theharnesslab\.dev\/about\//);
+
   assert.match(checkedFiles['ledger-data.mjs'], /private investor Jayson Powers/);
   assert.match(html, /Verifiable autonomous harnesses <br>&amp; deterministic <em>state machines\.<\/em>/);
   assert.match(html, /<pre tabindex="0" aria-label="Executable step contract TypeScript definition">/);
