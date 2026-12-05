@@ -428,7 +428,8 @@ test('SHARED-FACTS naming, legal entity, OPSEC scrub, security.txt, and accessib
   assert.equal(aboutCfo.worksFor['@id'], aboutOrg['@id']);
   assert.equal(aboutCfo.worksFor.name, 'The Harness Lab LLC');
   assert.equal(aboutCfo.email, undefined);
-  assert.equal(aboutCfo.image, undefined);
+  assert.equal(aboutCfo.image, 'https://theharnesslab.dev/assets/people/jayson-powers.jpg');
+  assert.match(about, /src="\/assets\/people\/jayson-powers\.jpg"/);
   assert.equal(aboutOrg.address.addressLocality, 'San Angelo');
   assert.equal(aboutOrg.address.addressRegion, 'TX');
   assert.equal(aboutOrg.address.addressCountry, 'US');
